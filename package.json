@@ -1,0 +1,60 @@
+{
+  "name": "RiskManagement",
+  "version": "1.0.0",
+  "dependencies": {
+    "@cap-js/hana": "^2",
+    "@sap/cds": "^9",
+    "@sap-cloud-sdk/connectivity": "^4",
+    "@sap-cloud-sdk/http-client": "^4",
+    "@sap-cloud-sdk/resilience": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2.4",
+    "@sap/dev-cap-tools": "^1.31.0",
+    "cds-plugin-ui5": "^0.17.0"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-risks": "cds watch --open risks/index.html?sap-ui-xx-viewCache=false --livereload false"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "BusinessPartnerA2X": {
+        "kind": "odata-v2",
+        "model": "srv/external/BusinessPartnerA2X",
+        "[production]": {
+          "credentials": {
+            "path": "s4hanacloud/sap/opu/odata/sap/API_BUSINESS_PARTNER",
+            "destination": "apihub_sandbox"
+          }
+        },
+        "csrf": true,
+        "csrfInBatch": true
+      }
+    },
+    "server": {
+      "kind": "custom",
+      "module": "srv/server.js"
+    },
+    "ui5": {
+      "dependencies": [
+        "@sapui5/ts-types",
+        "@sapui5/sap.m",
+        "@sapui5/sap.ui.core",
+        "@sapui5/themelib_sap_fiori_3"
+      ],
+      "app": {
+        "risks": {
+          "path": "app/risks/webapp"
+        }
+      }
+    }
+  },
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/risks"
+  ]
+}
